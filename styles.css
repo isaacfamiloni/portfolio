@@ -873,6 +873,13 @@ p {
   background: var(--navy);
 }
 
+.browser-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
 .heat {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
