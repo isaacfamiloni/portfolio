@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
  Isaac Familoni – Professional Portfolio
- Version: 2.3.5
+ Version: 2.3.6
  Released: 2 December 2026
 -->
 <html lang="en">
@@ -74,6 +74,12 @@
      <li><a href="#credentials">Credentials</a></li>
     </ul>
     <a href="#contact" class="btn btn-primary btn-sm nav-cta">Get in touch</a>
+    <div class="nav-more">
+     <button class="btn btn-secondary btn-sm nav-cta" id="navMoreToggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="navMoreMenu">More</button>
+     <div class="nav-more-menu" id="navMoreMenu" hidden>
+      <a href="Isaac_Familoni_CV.pdf" download>Download CV</a>
+     </div>
+    </div>
    </div>
   </div>
  </nav>
@@ -91,7 +97,6 @@
      </p>
      <div class="hero-actions">
       <a href="#work" class="btn btn-primary">View selected work</a>
-      <a href="Isaac_Familoni_CV.pdf" class="btn btn-secondary" download>Download CV</a>
       <a href="#contact" class="btn btn-secondary">Get in touch</a>
      </div>
     </div>
@@ -357,8 +362,8 @@
      <h3 class="sub-title">Education</h3>
      <div class="education-item">
       <div class="education-main">
-       <strong>Bachelor of Engineering (B.Eng.) in Agricultural Engineering</strong>
-       <span>Landmark University, Nigeria &middot; Second Class Upper</span>
+       <strong>Bachelor of Engineering (B.Eng.)</strong>
+       <span>Landmark University, Nigeria</span>
       </div>
       <span class="education-date">September 2012 &ndash; June 2017</span>
      </div>
@@ -583,6 +588,30 @@
    window.addEventListener('resize', function () {
     if (window.innerWidth > 820) setMenu(false);
    });
+
+   // ---- Nav: More dropdown (Download CV) ----
+   var moreToggle = document.getElementById('navMoreToggle');
+   var moreMenu = document.getElementById('navMoreMenu');
+   function setMore(open) {
+    if (!moreToggle || !moreMenu) return;
+    moreMenu.hidden = !open;
+    moreToggle.setAttribute('aria-expanded', String(open));
+   }
+   if (moreToggle && moreMenu) {
+    moreToggle.addEventListener('click', function (e) {
+     e.stopPropagation();
+     setMore(moreMenu.hidden);
+    });
+    moreMenu.addEventListener('click', function (e) {
+     if (e.target.closest('a')) setMore(false);
+    });
+    document.addEventListener('click', function (e) {
+     if (!e.target.closest('.nav-more')) setMore(false);
+    });
+    document.addEventListener('keydown', function (e) {
+     if (e.key === 'Escape') setMore(false);
+    });
+   }
 
    // ---- Nav: highlight the section in view ----
    var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
